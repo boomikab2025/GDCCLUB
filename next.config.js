@@ -9,6 +9,9 @@ const nextConfig = {
     ],
   },
   trailingSlash: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 module.exports = nextConfig;
