@@ -1,9 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -12,39 +10,28 @@ export function CommunityTeaser() {
   const params = useParams();
   const lang = (params.lang as Locale) || "en";
   const dict = getDictionary(lang);
-  return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="absolute inset-0 bg-accent/5" />
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 160, damping: 20 }}
-          >
-            <Users className="h-12 w-12 text-accent mx-auto mb-6" />
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              {dict.community.title}
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              {dict.community.description}
-            </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
+  return (
+    <section className="band z-30 bg-oat px-6 pb-28 pt-24 lg:px-12 lg:pb-32 lg:pt-32">
+      <div className="mx-auto grid max-w-page items-end gap-10 lg:grid-cols-2">
+        <div>
+          <p className="eyebrow mb-6">{dict.nav.community}</p>
+          <h2 className="max-w-xl font-display text-[40px] font-normal leading-none tracking-[-1.4px] text-ink sm:text-[64px] lg:text-[80px] lg:tracking-[-2.82px]">
+            {dict.community.title}
+          </h2>
+        </div>
+        <div>
+          <p className="max-w-md text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body">
+            {dict.community.description}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/${lang}/community/`}>
-              <Button size="lg" variant="outline" className="gap-2">
-                {dict.community.title}
-              </Button>
+              <Button>{dict.hero.ctaSecondary}</Button>
             </Link>
-          </motion.div>
+            <Link href={`/${lang}/about/`}>
+              <Button variant="outline">{dict.nav.about}</Button>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

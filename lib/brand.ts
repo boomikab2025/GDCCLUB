@@ -8,6 +8,12 @@ export const BRAND = {
   nameLatin: "GDCVITC",
   /** Full official name for about copy and long-form text. */
   fullName: "Game Development Club, VIT Chennai",
-  /** Transparent logo asset. */
-  logoSrc: "/images/gdcicon.webp",
+  /** Official slogan from the logo lockup. English on every locale. */
+  tagline: "Incursion of Art and Engineering",
+  /** Symbol only. Used in the nav and as the favicon. */
+  logoSrc: "/images/gdc-mark.png",
+  /** Full lockup, transparent, for light surfaces. */
+  logoLockup: "/images/gdc-logo.png",
+  /** Full lockup with the wordmark in off-white, for dark surfaces. */
+  logoLockupOnDark: "/images/gdc-logo-ondark.png",
 } as const;

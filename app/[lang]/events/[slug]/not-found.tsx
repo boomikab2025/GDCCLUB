@@ -14,10 +14,8 @@ export default function EventNotFound() {
 
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-4 py-20 text-center">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
-        {dict.events.title}
-      </p>
-      <h1 className="text-3xl font-bold sm:text-4xl">{dict.events.notFound}</h1>
+      <p className="eyebrow mb-6">{dict.events.title}</p>
+      <h1 className="font-display text-3xl font-normal sm:text-4xl">{dict.events.notFound}</h1>
       <Button asChild variant="outline" className="mt-8 gap-2">
         <Link href={`/${lang}/events/`}>
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />

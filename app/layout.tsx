@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
-import { Cinzel, Outfit, Noto_Sans_Tamil } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono, Noto_Sans_Tamil } from "next/font/google";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-/** Clean geometric body face — reads well on dark UI */
-const outfit = Outfit({
+/** Body face — stand-in for GT Standard. */
+const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-sans",
 });
 
-/** Elegant display face — navy and blue studio feel */
-const cinzel = Cinzel({
+/** Display face — stand-in for GT Planar. Weight 400 carries the headlines. */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "900"],
   variable: "--font-display",
+});
+
+/** Label face — stand-in for GT Mono. */
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-mono",
 });
 
 const notoTamil = Noto_Sans_Tamil({
@@ -24,7 +32,7 @@ const notoTamil = Noto_Sans_Tamil({
 
 export const metadata: Metadata = {
   title: `${BRAND.nameLatin} | ${BRAND.fullName}`,
-  description: `${BRAND.fullName} (${BRAND.nameLatin}) — student game development club at VIT Chennai. New games coming soon.`,
+  description: `${BRAND.fullName} (${BRAND.nameLatin}) — ${BRAND.tagline}. Student game development club at VIT Chennai.`,
   icons: {
     icon: BRAND.logoSrc,
   },
@@ -36,14 +44,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className="dark"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body
-        className={`${outfit.variable} ${cinzel.variable} ${notoTamil.variable} ${outfit.className} bg-background text-foreground antialiased`}
+        className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} ${notoTamil.variable} ${inter.className} bg-canvas text-ink antialiased`}
       >
         {children}
       </body>

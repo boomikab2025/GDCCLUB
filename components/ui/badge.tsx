@@ -3,30 +3,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  [
-    "inline-flex items-center justify-center gap-1.5",
-    "rounded-sm border px-2.5 py-1",
-    "text-[10px] font-semibold uppercase tracking-[0.16em]",
-    "transition-colors",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  ].join(" "),
+  "inline-flex items-center justify-center rounded-sm border font-mono text-[11px] font-normal uppercase leading-[16.5px] tracking-[0.66px]",
   {
     variants: {
       variant: {
-        /** Solid blue — high emphasis (status, primary tags) */
-        default:
-          "border-accent bg-accent text-accent-foreground shadow-[0_0_16px_rgba(59,130,246,0.28)]",
-        /** Quiet blue outline — secondary / meta */
-        secondary:
-          "border-accent/35 bg-black/60 text-muted-foreground hover:border-accent/55 hover:text-foreground",
-        destructive:
-          "border-transparent bg-destructive text-destructive-foreground",
-        /** Blue frame on navy — main accent chip */
-        outline:
-          "border-accent/55 bg-black text-accent",
-        /** Soft blue wash — genres, categories */
-        accent:
-          "border-accent/45 bg-gradient-to-b from-accent/15 to-accent/5 text-accent shadow-[inset_0_1px_0_rgba(147,197,253,0.16)]",
+        default: "h-[22px] border-transparent bg-surface-raised px-2 text-ink-inverse",
+        secondary: "h-[22px] border-hairline bg-oat px-2 text-ink-muted",
+        destructive: "h-[22px] border-transparent bg-destructive px-2 text-destructive-foreground",
+        outline: "h-[21px] rounded-md border-ink/30 bg-transparent px-[5px] font-display text-[11px] font-medium tracking-[0.44px] text-ink",
+        accent: "h-[22px] border-primary/20 bg-primary-wash px-2 text-ink",
       },
     },
     defaultVariants: { variant: "default" },
@@ -38,9 +23,7 @@ export interface BadgeProps
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
-  );
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
 export { Badge, badgeVariants };

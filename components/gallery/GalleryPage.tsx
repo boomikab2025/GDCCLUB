@@ -148,9 +148,9 @@ function getSessionPhotoOrder(photos: GallerySlide[]): GallerySlide[] {
 
 function PhotoUnavailable({ label }: { label: string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_50%_35%,rgba(59,130,246,0.16),transparent_58%),linear-gradient(135deg,#070b14,#0e1a2e)] px-4 text-center text-accent/80">
+    <div className="flex h-full flex-col items-center justify-center gap-3 bg-oat px-4 text-center text-ink-muted">
       <ImageOff aria-hidden="true" className="h-8 w-8" strokeWidth={1.2} />
-      <span className="text-xs tracking-wide text-foreground/65">{label}</span>
+      <span className="text-xs tracking-wide text-ink-muted">{label}</span>
     </div>
   );
 }
@@ -235,9 +235,9 @@ function GalleryPhotoFrame({
         type="button"
         onClick={onOpen}
         aria-label={`${photo.caption}: ${photo.alt}`}
-        className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
       >
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-[#11100d] shadow-[0_12px_34px_rgba(0,0,0,0.32)] ring-1 ring-white/10">
+        <div className="relative aspect-video overflow-hidden rounded-lg bg-oat">
           <GalleryImage
             photo={photo}
             label={label}
@@ -248,7 +248,7 @@ function GalleryPhotoFrame({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/25 to-transparent px-3 pb-3 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
           >
-            <span className="line-clamp-2 text-sm font-medium text-white">
+            <span className="line-clamp-2 text-sm text-ink-inverse">
               {photo.caption}
             </span>
           </div>
@@ -366,29 +366,30 @@ export function GalleryPage({
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="relative isolate overflow-hidden border-b border-accent/10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(59,130,246,0.18),transparent_58%)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            <Camera aria-hidden="true" className="h-4 w-4" />
+    <div className="min-h-screen bg-canvas">
+      <header className="page-hero">
+        <div className="mx-auto max-w-page">
+          <p className="eyebrow">
+            <Camera aria-hidden="true" className="mr-1.5 h-3 w-3" />
             GDCVITC
-          </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          </p>
+          <h1 className="mt-6 max-w-4xl font-display text-[40px] font-normal leading-[1.04] tracking-[-1.2px] sm:text-[56px] lg:text-[72px] lg:leading-[74.88px] lg:tracking-[-2.16px]">
             {dict.gallery.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body sm:text-[28px] sm:leading-[42px]">
             {dict.gallery.description}
           </p>
+          <div className="mt-12 h-px bg-hairline" />
         </div>
       </header>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {slides.length === 0 ? (
-          <p className="py-20 text-center text-muted-foreground">
+          <p className="py-20 text-center text-ink-muted">
             {dict.gallery.noEvents}
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-3 py-10 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+          <div className="grid grid-cols-2 gap-3 py-16 pb-24 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {slides.map((photo, index) => (
               <GalleryPhotoFrame
                 key={photo.id}
@@ -416,13 +417,13 @@ export function GalleryPage({
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setActiveIndex(null);
             }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-surface-dark/95 p-4 sm:p-8"
           >
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label={dict.gallery.closeLightbox}
-              className="absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:right-6 sm:top-6"
+              className="absolute right-4 top-4 z-10 rounded-sm border border-hairline-dark-strong bg-surface-dark p-3 text-ink-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:right-6 sm:top-6"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -435,7 +436,7 @@ export function GalleryPage({
               }
               disabled={activeIndex === 0}
               aria-label={dict.gallery.previousPhoto}
-              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/60 p-2.5 text-white transition-colors hover:border-accent/60 hover:text-accent disabled:cursor-not-allowed disabled:opacity-30 sm:left-6 sm:p-3"
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-sm border border-hairline-dark-strong bg-surface-dark p-2.5 text-ink-inverse disabled:cursor-not-allowed disabled:opacity-30 sm:left-6 sm:p-3"
             >
               <ChevronLeft aria-hidden="true" className="h-6 w-6" />
             </button>
@@ -452,10 +453,10 @@ export function GalleryPage({
                 </div>
               </div>
               <div className="mt-4 max-w-3xl text-center">
-                <p className="text-sm font-medium text-foreground sm:text-base">
+                <p className="text-sm text-ink-inverse sm:text-base">
                   {activeSlide.caption}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-inverse-muted">
                   {activeSlide.eventTitle}
                 </p>
               </div>
@@ -471,7 +472,7 @@ export function GalleryPage({
               }
               disabled={activeIndex === slides.length - 1}
               aria-label={dict.gallery.nextPhoto}
-              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/60 p-2.5 text-white transition-colors hover:border-accent/60 hover:text-accent disabled:cursor-not-allowed disabled:opacity-30 sm:right-6 sm:p-3"
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-sm border border-hairline-dark-strong bg-surface-dark p-2.5 text-ink-inverse disabled:cursor-not-allowed disabled:opacity-30 sm:right-6 sm:p-3"
             >
               <ChevronRight aria-hidden="true" className="h-6 w-6" />
             </button>

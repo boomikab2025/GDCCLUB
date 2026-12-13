@@ -1,12 +1,12 @@
 .heading {
   max-width: 100%;
-  color: #f5f3ef;
+  color: #101010;
   word-break: normal;
   overflow-wrap: normal;
 }
 
 .heading:focus-visible {
-  outline: 2px solid #e3bd43;
+  outline: 2px solid #475bff;
   outline-offset: 0.25em;
   border-radius: 0.1em;
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface GameFiltersProps {
   onFilterChange: (filters: { genre: string; platform: string; year: string }) => void;
@@ -13,6 +12,29 @@ interface GameFiltersProps {
 const genres = ["All", "Horror", "Sci-Fi", "Adventure", "Action", "RPG", "Cyberpunk", "Narrative", "Racing", "Indie"];
 const platforms = ["All", "PC", "PlayStation 5", "Xbox Series X", "Nintendo Switch", "iOS", "Android"];
 const years = ["All", "2024", "2023", "2022", "2021"];
+
+function FilterChip({
+  active,
+  label,
+  onClick,
+}: {
+  active: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "h-7 rounded-xs px-3 font-mono text-[11px] uppercase tracking-[0.66px]",
+        active ? "bg-surface-dark text-ink-inverse" : "text-ink-muted hover:text-ink"
+      )}
+    >
+      {label}
+    </button>
+  );
+}
 
 export function GameFilters({ onFilterChange }: GameFiltersProps) {
   const [selectedGenre, setSelectedGenre] = useState("All");
@@ -26,11 +48,11 @@ export function GameFilters({ onFilterChange }: GameFiltersProps) {
       platform: type === "platform" ? value : selectedPlatform,
       year: type === "year" ? value : selectedYear,
     };
-    
+
     if (type === "genre") setSelectedGenre(value);
     if (type === "platform") setSelectedPlatform(value);
     if (type === "year") setSelectedYear(value);
-    
+
     onFilterChange(newFilters);
   };
 
@@ -41,99 +63,51 @@ export function GameFilters({ onFilterChange }: GameFiltersProps) {
     onFilterChange({ genre: "All", platform: "All", year: "All" });
   };
 
-  const hasActiveFilters = selectedGenre !== "All" || selectedPlatform !== "All" || selectedYear !== "All";
+  const activeCount = [selectedGenre, selectedPlatform, selectedYear].filter((value) => value !== "All").length;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-      className="mb-8"
-    >
-      <div className="flex items-center justify-between mb-4">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setIsOpen(!isOpen)}
-          className="gap-2"
-        >
+    <div className="mb-8">
+      <div className="mb-4 flex items-center justify-between">
+        <Button variant="outline" size="sm" onClick={() => setIsOpen(!isOpen)} className="gap-2">
           <SlidersHorizontal className="h-4 w-4" />
           Filters
-          {hasActiveFilters && (
-            <Badge variant="default" className="ml-1 h-5 min-w-5 px-1.5 tracking-normal">
-              {[selectedGenre, selectedPlatform, selectedYear].filter(f => f !== "All").length}
-            </Badge>
-          )}
+          {activeCount > 0 && <span className="font-mono text-[11px]">{activeCount}</span>}
         </Button>
-        
-        {hasActiveFilters && (
-          <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1 text-muted-foreground">
+
+        {activeCount > 0 && (
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1 text-ink-muted">
             <X className="h-3 w-3" /> Clear
           </Button>
         )}
       </div>
 
       {isOpen && (
-        <div className="p-4 rounded-sm border border-accent/25 bg-card space-y-4 animate-fade-in">
-          <div>
-            <label className="text-sm font-medium mb-2 block tracking-wide text-accent/90">Genre</label>
-            <div className="flex flex-wrap gap-2">
-              {genres.map((g) => (
-                <button
-                  key={g}
-                  onClick={() => handleChange("genre", g)}
-                  className={`motion-button px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm border transition-colors ${
-                    selectedGenre === g
-                      ? "bg-accent text-accent-foreground border-accent shadow-[0_0_12px_rgba(59,130,246,0.28)]"
-                      : "border-accent/35 bg-black/60 text-muted-foreground hover:border-accent/55 hover:text-foreground"
-                  }`}
-                >
-                  {g}
-                </button>
-              ))}
+        <div className="space-y-4 rounded-sm border border-hairline-control bg-surface-card p-[3px] text-ink-inverse">
+          {(
+            [
+              ["Genre", genres, selectedGenre, "genre"],
+              ["Platform", platforms, selectedPlatform, "platform"],
+              ["Year", years, selectedYear, "year"],
+            ] as const
+          ).map(([label, options, selected, type]) => (
+            <div key={label} className="px-3 py-2">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-inverse-subtle">
+                {label}
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {options.map((option) => (
+                  <FilterChip
+                    key={option}
+                    label={option}
+                    active={selected === option}
+                    onClick={() => handleChange(type, option)}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-          
-          <div>
-            <label className="text-sm font-medium mb-2 block tracking-wide text-accent/90">Platform</label>
-            <div className="flex flex-wrap gap-2">
-              {platforms.map((p) => (
-                <button
-                  key={p}
-                  onClick={() => handleChange("platform", p)}
-                  className={`motion-button px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm border transition-colors ${
-                    selectedPlatform === p
-                      ? "bg-accent text-accent-foreground border-accent shadow-[0_0_12px_rgba(59,130,246,0.28)]"
-                      : "border-accent/35 bg-black/60 text-muted-foreground hover:border-accent/55 hover:text-foreground"
-                  }`}
-                >
-                  {p}
-                </button>
-              ))}
-            </div>
-          </div>
-          
-          <div>
-            <label className="text-sm font-medium mb-2 block tracking-wide text-accent/90">Year</label>
-            <div className="flex flex-wrap gap-2">
-              {years.map((y) => (
-                <button
-                  key={y}
-                  onClick={() => handleChange("year", y)}
-                  className={`motion-button px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm border transition-colors ${
-                    selectedYear === y
-                      ? "bg-accent text-accent-foreground border-accent shadow-[0_0_12px_rgba(59,130,246,0.28)]"
-                      : "border-accent/35 bg-black/60 text-muted-foreground hover:border-accent/55 hover:text-foreground"
-                  }`}
-                >
-                  {y}
-                </button>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

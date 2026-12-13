@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowRight, Gamepad2 } from "lucide-react";
 import gamesJson from "@/data/games.json";
 import { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -19,67 +18,52 @@ export function LatestGames() {
   const dict = getDictionary(lang);
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="flex items-end justify-between mb-12"
-        >
+    <section className="band z-10 bg-canvas pb-24 pt-24">
+      <div className="page-shell">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">{dict.games.title}</h2>
-            <p className="text-muted-foreground">{dict.games.subtitle}</p>
+            <p className="eyebrow mb-5">{dict.nav.games}</p>
+            <h2 className="font-display text-[34px] font-normal leading-[1.1] tracking-[-0.8px] text-ink sm:text-[44px] sm:tracking-[-1.1px]">
+              {dict.games.title}
+            </h2>
           </div>
-          {games.length > 0 && (
-            <Link
-              href={`/${lang}/games/`}
-              className="hidden sm:flex items-center gap-2 text-accent hover:underline"
-            >
-              {dict.common.viewAll} <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-        </motion.div>
+          <p className="max-w-md text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body">
+            {dict.games.subtitle}
+          </p>
+        </div>
 
         {games.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-2xl border bg-card p-12 text-center"
-          >
-            <Gamepad2 className="h-12 w-12 text-accent mx-auto mb-6" />
-            <h3 className="text-2xl font-bold mb-3">{dict.games.comingSoon}</h3>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
+          <div className="border border-hairline bg-oat px-6 py-16 text-center sm:px-10">
+            <h3 className="font-display text-2xl font-normal tracking-[-0.48px] text-ink">
+              {dict.games.comingSoon}
+            </h3>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-[21px] text-ink-body">
               {dict.games.comingSoonDesc}
             </p>
-            <Link href={`/${lang}/community/`}>
-              <Button variant="accent" className="gap-2">
-                {dict.community.title}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+            <Link href={`/${lang}/community/`} className="mt-8 inline-flex">
+              <Button>{dict.community.title}</Button>
             </Link>
-          </motion.div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {games.slice(0, 3).map((game, index) => (
-              <motion.div
-                key={game.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 160,
-                  damping: 20,
-                  delay: index * 0.1,
-                }}
-              >
-                <GameCard game={game} />
-              </motion.div>
-            ))}
           </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-hairline bg-oat md:grid-cols-3">
+              {games.slice(0, 3).map((game, index) => (
+                <motion.div
+                  key={game.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.06 }}
+                  className="border-hairline md:border-l md:first:border-l-0 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-t-0"
+                >
+                  <GameCard game={game} flush />
+                </motion.div>
+              ))}
+            </div>
+            <Link href={`/${lang}/games/`} className="link-mono mt-8">
+              {dict.common.viewAll} <span aria-hidden>→</span>
+            </Link>
+          </>
         )}
       </div>
     </section>

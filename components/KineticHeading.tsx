@@ -56,7 +56,7 @@ export function KineticHeading({ text, className = "" }: KineticHeadingProps) {
         y: -16,
         rotation: randomBetween(-8, 8),
         scale: 1.1,
-        color: "#E3BD43",
+        color: "#475bff",
         duration: 0.22,
         ease: "power2.out",
       })
@@ -65,7 +65,7 @@ export function KineticHeading({ text, className = "" }: KineticHeadingProps) {
         y: 0,
         rotation: 0,
         scale: 1,
-        color: "#F5F3EF",
+        color: "#101010",
         duration: 0.9,
         ease: "elastic.out(1, 0.6)",
       });

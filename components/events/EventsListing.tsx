@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/types";
 import type { ClubEvent } from "@/types/event";
-import { EventParticles } from "./EventParticles";
 import { EventSection } from "./EventSection";
 import { useEventTransition } from "./EventTransitionProvider";
 import { splitEvents } from "./event-utils";
@@ -38,34 +37,28 @@ export function EventsListing({
       transition={{ duration: reduceMotion ? 0.12 : 0.68 }}
       className="relative isolate overflow-hidden"
     >
-      <section
-        aria-labelledby="events-title"
-        className="relative flex min-h-[36rem] items-center overflow-hidden border-b border-accent/10 bg-[radial-gradient(ellipse_at_50%_10%,rgba(59,130,246,0.18),transparent_58%)] px-4 py-20 sm:px-6 lg:px-8"
-      >
-        <EventParticles />
+      <header className="page-hero" aria-labelledby="events-title">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65 }}
-          className="relative mx-auto w-full max-w-7xl text-center"
+          className="mx-auto w-full max-w-page"
         >
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            GDCVITC
-          </p>
+          <p className="eyebrow">GDCVITC</p>
           <h1
             id="events-title"
-            className="text-5xl font-bold tracking-tight sm:text-7xl"
+            className="mt-6 max-w-4xl font-display text-[40px] font-normal leading-[1.04] tracking-[-1.2px] sm:text-[56px] lg:text-[72px] lg:leading-[74.88px] lg:tracking-[-2.16px]"
           >
             {dict.events.title}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          <p className="mt-6 max-w-2xl text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body sm:text-[28px] sm:leading-[42px]">
             {dict.events.description}
           </p>
-          <div className="mx-auto mt-10 h-px w-24 bg-gradient-to-r from-transparent via-accent to-transparent" />
+          <div className="mt-12 h-px bg-hairline" />
         </motion.div>
-      </section>
+      </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-16 pb-24 sm:px-6 lg:px-8">
         <EventSection
           groups={[
             {

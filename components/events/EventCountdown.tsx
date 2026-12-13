@@ -73,10 +73,10 @@ export function EventCountdown({
 
   if (target === undefined) return null;
   if (remaining?.inProgress) {
-    return <p className="mt-4 font-medium text-accent">{dict.events.eventInProgress}</p>;
+    return <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.66px] text-primary">{dict.events.eventInProgress}</p>;
   }
   if (remaining?.started) {
-    return <p className="text-accent font-medium">{dict.events.eventStarted}</p>;
+    return <p className="font-mono text-[11px] uppercase tracking-[0.66px] text-primary">{dict.events.eventStarted}</p>;
   }
 
   const units = [
@@ -94,9 +94,9 @@ export function EventCountdown({
       role="timer"
       aria-label={`${dict.events.startsIn}: ${formatted}`}
       lang={locale}
-      className="mt-2 rounded-md border border-accent/15 bg-black/20 px-2 py-1.5"
+      className="mt-2 rounded-sm border border-hairline bg-oat px-2 py-1.5"
     >
-      <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+      <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-muted">
         {dict.events.startsIn}
       </p>
       <div
@@ -106,12 +106,12 @@ export function EventCountdown({
         {units.map(({ value, label }) => (
           <span
             key={label}
-            className="flex min-w-0 flex-col items-center rounded-md bg-accent/5 px-1 py-1"
+            className="flex min-w-0 flex-col items-center rounded-xs bg-canvas px-1 py-1"
           >
-            <span className="text-xs font-semibold leading-4 text-foreground">
+            <span className="font-display text-xs leading-4 text-ink">
               {String(value ?? 0).padStart(2, "0")}
             </span>
-            <span className="truncate text-[9px] leading-3 text-muted-foreground sm:text-[10px]">
+            <span className="truncate text-[9px] leading-3 text-ink-muted sm:text-[10px]">
               {label}
             </span>
           </span>

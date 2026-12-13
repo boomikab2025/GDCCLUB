@@ -18,7 +18,7 @@ const localeNames: Record<Locale, string> = {
   fr: "Français",
 };
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useParams();
@@ -32,20 +32,29 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          className={tone === "dark" ? "gap-2 text-ink-inverse hover:bg-white/10" : "gap-2 text-ink hover:bg-black/5"}
+        >
           <Globe className="h-4 w-4" />
-          <span className="hidden sm:inline">{localeNames[currentLang]}</span>
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.66px] sm:inline">
+            {localeNames[currentLang]}
+          </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48 bg-popover border rounded-md shadow-lg p-1">
+      <DropdownMenuContent
+        align="end"
+        className="z-[80] w-48 rounded-sm border border-hairline bg-canvas p-1 text-ink shadow-nav"
+      >
         {i18n.locales.map((locale) => (
           <DropdownMenuItem
             key={locale}
             onClick={() => handleLocaleChange(locale)}
-            className="flex items-center justify-between px-3 py-2 text-sm rounded-sm hover:bg-accent cursor-pointer"
+            className="flex cursor-pointer items-center justify-between rounded-xs px-3 py-2 text-sm outline-none hover:bg-oat"
           >
             {localeNames[locale]}
-            {currentLang === locale && <Check className="h-4 w-4 text-accent" />}
+            {currentLang === locale && <Check className="h-4 w-4 text-primary" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Gamepad2 } from "lucide-react";
 import gamesJson from "@/data/games.json";
 import { GameCard } from "@/components/games/GameCard";
 import { GameFilters } from "@/components/games/GameFilters";
@@ -28,74 +26,58 @@ export default function GamesPage() {
 
   const filteredGames = useMemo(() => {
     return games.filter((game) => {
-      const genreMatch =
-        filters.genre === "All" || game.genre.includes(filters.genre);
+      const genreMatch = filters.genre === "All" || game.genre.includes(filters.genre);
       const platformMatch =
         filters.platform === "All" || game.platforms.includes(filters.platform);
-      const yearMatch =
-        filters.year === "All" || game.releaseYear.toString() === filters.year;
+      const yearMatch = filters.year === "All" || game.releaseYear.toString() === filters.year;
       return genreMatch && platformMatch && yearMatch;
     });
   }, [filters]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-12"
-      >
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4">{dict.games.title}</h1>
-        <p className="text-lg text-muted-foreground">{dict.games.subtitle}</p>
-      </motion.div>
-
-      {games.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border bg-card p-12 sm:p-16 text-center"
-        >
-          <Gamepad2 className="h-14 w-14 text-accent mx-auto mb-6" />
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-            {dict.games.comingSoon}
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-            {dict.games.comingSoonDesc}
+    <div>
+      <header className="page-hero">
+        <div className="mx-auto max-w-page">
+          <p className="eyebrow">{dict.nav.games}</p>
+          <h1 className="mt-6 max-w-4xl font-display text-[40px] font-normal leading-[1.04] tracking-[-1.2px] text-ink sm:text-[56px] lg:text-[72px] lg:leading-[74.88px] lg:tracking-[-2.16px]">
+            {dict.games.title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body sm:text-[28px] sm:leading-[42px]">
+            {dict.games.subtitle}
           </p>
-          <Link href={`/${lang}/community/`}>
-            <Button variant="accent">{dict.community.title}</Button>
-          </Link>
-        </motion.div>
-      ) : (
-        <>
-          <GameFilters onFilterChange={setFilters} />
+          <div className="mt-12 h-px bg-hairline" />
+        </div>
+      </header>
 
-          {filteredGames.length === 0 ? (
-            <div className="text-center py-24 text-muted-foreground">
-              {dict.common.notFound}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredGames.map((game, index) => (
-                <motion.div
-                  key={game.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 160,
-                    damping: 20,
-                    delay: index * 0.05,
-                  }}
-                >
-                  <GameCard game={game} />
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </>
-      )}
+      <div className="page-shell py-16 pb-24">
+        {games.length === 0 ? (
+          <div className="border border-hairline bg-oat px-6 py-16 text-center">
+            <h2 className="font-display text-[34px] font-normal tracking-[-0.68px]">
+              {dict.games.comingSoon}
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-[21px] text-ink-body">
+              {dict.games.comingSoonDesc}
+            </p>
+            <Link href={`/${lang}/community/`} className="mt-8 inline-flex">
+              <Button>{dict.community.title}</Button>
+            </Link>
+          </div>
+        ) : (
+          <>
+            <GameFilters onFilterChange={setFilters} />
+
+            {filteredGames.length === 0 ? (
+              <div className="py-24 text-center text-ink-muted">{dict.common.notFound}</div>
+            ) : (
+              <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
+                {filteredGames.map((game) => (
+                  <GameCard key={game.id} game={game} flush />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

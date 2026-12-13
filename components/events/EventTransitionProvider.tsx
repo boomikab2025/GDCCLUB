@@ -293,13 +293,13 @@ export function EventTransitionProvider({
       {overlay && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none fixed z-[100] overflow-hidden bg-black"
+          className="pointer-events-none fixed z-[100] overflow-hidden bg-surface-dark"
           initial={{
             left: overlay.from.left,
             top: overlay.from.top,
             width: overlay.from.width,
             height: overlay.from.height,
-            borderRadius: 16,
+            borderRadius: 3,
             opacity: 1,
           }}
           animate={{
@@ -307,7 +307,7 @@ export function EventTransitionProvider({
             top: overlayTarget?.top ?? 0,
             width: overlayTarget?.width ?? 0,
             height: overlayTarget?.height ?? 0,
-            borderRadius: overlay.phase === "collapsing" ? 16 : 0,
+            borderRadius: overlay.phase === "collapsing" ? 3 : 0,
             opacity: overlay.phase === "fading" || routeReady ? 0 : 1,
           }}
           transition={{

@@ -7,6 +7,7 @@ import { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { Logo } from "@/components/layout/Logo";
 import { KineticHeading } from "@/components/KineticHeading";
+import { BRAND } from "@/lib/brand";
 
 const ABOUT_HEADLINE = "WHERE IDEAS BECOME PLAYABLE WORLDS.";
 
@@ -24,91 +25,65 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-16">
-        <KineticHeading
-          text={ABOUT_HEADLINE}
-          className="text-4xl sm:text-6xl font-bold mb-6"
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.9,
-            delay: shouldReduceMotion ? 0 : 2.3,
-            ease: [0.2, 0.8, 0.2, 1],
-          }}
-          className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
-        >
-          {dict.about.story}
-        </motion.p>
-      </div>
+    <div>
+      <header className="page-hero">
+        <div className="mx-auto max-w-page">
+          <p className="eyebrow">{dict.nav.about}</p>
+          <KineticHeading
+            text={ABOUT_HEADLINE}
+            className="mt-6 text-[40px] font-normal leading-[1.04] tracking-[-1.2px] sm:text-[56px] lg:text-[72px] lg:leading-[74.88px] lg:tracking-[-2.16px]"
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.9,
+              delay: shouldReduceMotion ? 0 : 2.3,
+              ease: [0.2, 0.8, 0.2, 1],
+            }}
+            className="mt-6 max-w-3xl text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-body sm:text-[28px] sm:leading-[42px]"
+          >
+            {dict.about.story}
+          </motion.p>
+          <div className="mt-12 h-px bg-hairline" />
+        </div>
+      </header>
 
-      <div className="grid md:grid-cols-2 gap-12 mb-24 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 150, damping: 20 }}
-          className="motion-card rounded-2xl border bg-card p-10 sm:p-12"
-        >
-          <div className="mb-6">
-            <Logo height={48} showWordmark wordmarkClassName="text-xl" />
+      <div className="page-shell py-16 pb-24">
+        <div className="mb-24 grid items-start gap-12 md:grid-cols-2">
+          <div className="rounded-xxl bg-surface-raised p-8 text-ink-inverse shadow-panel sm:p-10">
+            <Logo variant="lockup" height={168} tone="dark" />
+            <h2 className="mt-8 font-display text-[34px] font-normal leading-[1.05] tracking-[-0.83px] text-ink-inverse sm:text-[42px]">
+              {dict.about.locationTitle}
+            </h2>
+            <p className="mt-4 text-[17px] leading-[29px] text-ink-inverse-muted">
+              {dict.about.locationBody}
+            </p>
           </div>
-          <h2 className="text-3xl font-bold mb-4">{dict.about.locationTitle}</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            {dict.about.locationBody}
-          </p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 150, damping: 20 }}
-          className="space-y-6"
-        >
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            {dict.footer.tagline}
-          </p>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            {dict.games.comingSoonDesc}
-          </p>
-        </motion.div>
-      </div>
+          <div className="space-y-6 pt-2 text-[17px] leading-[29px] text-ink-body">
+            <p className="font-display text-[22px] leading-[30px] tracking-[-0.22px] text-ink">
+              {BRAND.tagline}
+            </p>
+            <p>{dict.footer.tagline}</p>
+            <p>{dict.games.comingSoonDesc}</p>
+            <p>{dict.about.teamSoon}</p>
+          </div>
+        </div>
 
-      <div className="mb-24">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-3xl font-bold text-center mb-12"
-        >
-          {dict.about.values}
-        </motion.h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {values.map((value, index) => (
-            <motion.div
-              key={value.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                type: "spring",
-                stiffness: 160,
-                damping: 20,
-                delay: index * 0.08,
-              }}
-              className="motion-card p-6 rounded-xl border bg-card text-center hover:border-accent/50 transition-colors"
-            >
-              <value.icon className="h-10 w-10 text-accent mx-auto mb-4" />
-              <h3 className="font-bold text-lg mb-2">{value.title}</h3>
-              <p className="text-sm text-muted-foreground">{value.desc}</p>
-            </motion.div>
+        <p className="eyebrow mb-5">{dict.about.values}</p>
+        <h2 className="mb-10 max-w-xl font-display text-[34px] font-normal tracking-[-0.8px] sm:text-[44px]">
+          {dict.about.team}
+        </h2>
+        <div className="grid border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value) => (
+            <article key={value.title} className="bg-oat px-6 py-8">
+              <value.icon className="mb-6 h-6 w-6 text-ink" />
+              <h3 className="font-display text-2xl font-normal tracking-[-0.48px]">{value.title}</h3>
+              <p className="mt-3 text-sm leading-[21px] text-ink-body">{value.desc}</p>
+            </article>
           ))}
         </div>
       </div>
-
     </div>
   );
 }

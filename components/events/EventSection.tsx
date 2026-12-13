@@ -28,20 +28,20 @@ function TimelineBridge({
     <div className="relative py-5 md:h-28 md:py-0">
       <div
         aria-hidden="true"
-        className={`absolute top-0 hidden h-[42%] w-px -translate-x-1/2 bg-accent/70 md:block ${start}`}
+        className={`absolute top-0 hidden h-[42%] w-px -translate-x-1/2 bg-hairline-strong md:block ${start}`}
       />
       <div
         aria-hidden="true"
-        className="absolute top-[42%] right-1/3 left-1/3 hidden h-px bg-accent/70 md:block"
+        className="absolute top-[42%] right-1/3 left-1/3 hidden h-px bg-hairline-strong md:block"
       />
       <div
         aria-hidden="true"
-        className={`absolute top-[42%] bottom-0 hidden w-px -translate-x-1/2 bg-accent/70 md:block ${end}`}
+        className={`absolute top-[42%] bottom-0 hidden w-px -translate-x-1/2 bg-hairline-strong md:block ${end}`}
       />
       {label && headingId ? (
         <h2
           id={headingId}
-          className="relative z-10 ml-8 inline-flex rounded-full border border-accent/40 bg-background px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent shadow-[0_0_24px_rgba(59,130,246,0.18)] md:absolute md:top-[42%] md:left-1/2 md:ml-0 md:-translate-x-1/2 md:-translate-y-1/2"
+          className="eyebrow relative z-10 ml-8 md:absolute md:top-[42%] md:left-1/2 md:ml-0 md:-translate-x-1/2 md:-translate-y-1/2"
         >
           {label}
         </h2>
@@ -87,7 +87,7 @@ export function EventSection({
     <div className="relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[11px] top-0 w-px -translate-x-1/2 bg-accent/40 md:hidden"
+        className="pointer-events-none absolute bottom-0 left-[11px] top-0 w-px -translate-x-1/2 bg-hairline-strong md:hidden"
       />
       {rendered.map(({ group, headingSideIsLeft, showHeadingAbove, items }) => (
         <motion.section
@@ -108,7 +108,7 @@ export function EventSection({
             >
               <h2
                 id={`${group.id}-heading`}
-                className="inline-flex rounded-full border border-accent/40 bg-background px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent shadow-[0_0_24px_rgba(59,130,246,0.18)]"
+                className="eyebrow"
               >
                 {group.title}
               </h2>
@@ -117,8 +117,8 @@ export function EventSection({
 
           {items.length === 0 ? (
             <div className="relative pl-8 md:mx-auto md:max-w-xl md:pl-0">
-              <div className="rounded-2xl border border-dashed border-accent/30 bg-card/60 px-6 py-8 text-center">
-                <p className="text-sm text-muted-foreground">{group.emptyMessage}</p>
+              <div className="rounded-sm border border-dashed border-hairline bg-oat px-6 py-8 text-center">
+                <p className="text-sm text-ink-muted">{group.emptyMessage}</p>
               </div>
             </div>
           ) : (
@@ -128,7 +128,7 @@ export function EventSection({
                   <li key={event.id} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute left-[11px] top-8 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_rgba(59,130,246,0.75)] md:hidden"
+                      className="absolute left-[11px] top-8 z-10 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-ink bg-canvas md:hidden"
                     />
                     <div
                       className={`relative pl-8 md:pl-0 ${
@@ -138,7 +138,7 @@ export function EventSection({
                       {currentIndex > 0 && (
                         <span
                           aria-hidden="true"
-                          className={`absolute top-0 z-10 hidden h-3 w-3 -translate-y-1/2 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_rgba(59,130,246,0.75)] md:block ${
+                          className={`absolute top-0 z-10 hidden h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-ink bg-canvas md:block ${
                             isLeft ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"
                           }`}
                         />
@@ -146,7 +146,7 @@ export function EventSection({
                       {hasNext && (
                         <span
                           aria-hidden="true"
-                          className={`absolute bottom-0 z-10 hidden h-3 w-3 translate-y-1/2 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_rgba(59,130,246,0.75)] md:block ${
+                          className={`absolute bottom-0 z-10 hidden h-2.5 w-2.5 translate-y-1/2 rounded-full border-2 border-ink bg-canvas md:block ${
                             isLeft ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"
                           }`}
                         />

@@ -81,7 +81,7 @@ function AsyncAvatar({
 
   return (
     <span ref={ref} className="absolute inset-0">
-      <span className="flex h-full w-full items-center justify-center font-semibold text-accent">
+      <span className="flex h-full w-full items-center justify-center font-display text-ink">
         {fallback}
       </span>
       {src && ready && !failed ? (
@@ -117,7 +117,7 @@ export function SquircleCard({
   return (
     <article className={`flex flex-col items-center text-center ${articleWidth}`}>
       <div
-        className={`relative overflow-hidden rounded-[2rem] border border-accent/40 bg-secondary shadow-[0_0_24px_rgba(59,130,246,0.16)] ${dimension}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-hairline bg-oat ${dimension}`}
       >
         <AsyncAvatar
           src={src}
@@ -126,20 +126,22 @@ export function SquircleCard({
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
-      <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
-      <p className="mt-1 text-sm text-accent">{member.role}</p>
+      <h3 className="mt-4 font-display text-base font-normal text-ink">{member.name}</h3>
+      <p className="mt-1 text-sm text-ink-muted">{member.role}</p>
       {member.tagname ? (
         github ? (
           <a
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 text-sm text-muted-foreground hover:text-accent"
+            className="mt-1 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-muted hover:text-primary"
           >
             @{member.tagname}
           </a>
         ) : (
-          <p className="mt-1 text-sm text-muted-foreground">@{member.tagname}</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-muted">
+            @{member.tagname}
+          </p>
         )
       ) : null}
     </article>
@@ -166,7 +168,7 @@ function MemberCircle({
     <button
       ref={buttonRef}
       type="button"
-      className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-accent/40 bg-secondary shadow-[0_0_22px_rgba(59,130,246,0.2)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-32 sm:w-32"
+      className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-hairline bg-oat focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-32 sm:w-32"
       aria-expanded={open}
       aria-label={`${member.name}, ${member.role}`}
       onMouseEnter={() => {
@@ -231,9 +233,9 @@ function MemberCard({
       onMouseEnter={onCancelClose}
       onMouseLeave={onScheduleClose}
     >
-      <article className="rounded-2xl border border-accent/35 bg-card/95 p-4 text-left shadow-[0_18px_50px_rgba(2,8,20,0.72)] backdrop-blur-md">
+      <article className="rounded-sm border border-hairline bg-canvas p-4 text-left shadow-nav">
         <div className="flex items-center gap-3">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-accent/30 bg-secondary text-xl">
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-hairline bg-oat text-xl">
             <AsyncAvatar
               src={src}
               alt={member.name}
@@ -243,12 +245,12 @@ function MemberCard({
             />
           </div>
           <div className="min-w-0">
-            <h3 className="truncate text-base font-semibold text-foreground">{member.name}</h3>
-            <p className="truncate text-sm text-accent">{member.role}</p>
+            <h3 className="truncate font-display text-base font-normal text-ink">{member.name}</h3>
+            <p className="truncate text-sm text-ink-muted">{member.role}</p>
           </div>
         </div>
         {member.about ? (
-          <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-ink-body">
             {member.about}
           </p>
         ) : null}
@@ -260,7 +262,7 @@ function MemberCard({
                   href={link.href}
                   target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-full border border-accent/40 px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/10"
+                  className="link-mono link-mono-accent"
                 >
                   {link.label}
                 </a>

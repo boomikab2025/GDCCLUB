@@ -78,7 +78,7 @@ export function EventDetails({
           event.coverImage
             ? "min-h-[calc(100svh-4rem)]"
             : "min-h-[min(38rem,calc(100svh-4rem))]"
-        } items-end overflow-hidden bg-secondary`}
+        } items-end overflow-hidden bg-surface-dark text-ink-inverse`}
       >
         {event.coverImage ? (
           <motion.div className="absolute -inset-y-6 inset-x-0" style={{ y: imageY }}>
@@ -94,15 +94,15 @@ export function EventDetails({
         ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_65%_25%,rgba(59,130,246,0.24),transparent_48%),linear-gradient(135deg,#05070d_0%,#0b1220_56%,#102038_100%)]"
+            className="absolute inset-0 overflow-hidden bg-surface-dark"
           >
-            <div className="absolute left-1/2 top-[12%] -translate-x-1/2 text-accent/20">
+            <div className="absolute left-1/2 top-[12%] -translate-x-1/2 text-ink-inverse-subtle">
               <CategoryIcon
                 className="h-36 w-36 sm:h-48 sm:w-48"
                 strokeWidth={0.8}
               />
             </div>
-            <div className="absolute inset-x-0 top-[38%] h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
+            <div className="absolute inset-x-0 top-[38%] h-px bg-white/15" />
           </div>
         )}
         <div
@@ -125,36 +125,34 @@ export function EventDetails({
           <button
             type="button"
             onClick={() => backToEvents(event.slug)}
-            className="mb-8 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-white/90 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="link-mono link-mono-inverse mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             {dict.events.backToEvents}
           </button>
           <div className="mb-5 flex flex-wrap gap-2">
-            <span className="rounded-full border border-accent/50 bg-black/50 px-3 py-1 text-xs font-semibold text-accent backdrop-blur">
+            <span className="date-chip">
               {eventIsUpcoming ? dict.events.upcoming : dict.events.past}
             </span>
-            <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-xs text-white/90 backdrop-blur">
-              {event.category}
-            </span>
+            <span className="date-chip">{event.category}</span>
           </div>
-          <h1 id="event-title" className="max-w-4xl text-4xl font-bold sm:text-6xl">
+          <h1 id="event-title" className="max-w-4xl font-display text-4xl font-normal tracking-[-1.2px] text-ink-inverse sm:text-6xl">
             {event.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">
+          <p className="mt-5 max-w-2xl text-lg font-light text-ink-inverse-muted sm:text-xl">
             {event.shortDescription}
           </p>
-          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/85">
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.66px] text-ink-inverse-muted">
             <span className="inline-flex items-center gap-2">
-              <CalendarDays aria-hidden="true" className="h-4 w-4 text-accent" />
+              <CalendarDays aria-hidden="true" className="h-4 w-4" />
               {formattedDate ?? dict.events.dateTba}
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin aria-hidden="true" className="h-4 w-4 text-accent" />
+              <MapPin aria-hidden="true" className="h-4 w-4" />
               {event.venue}
             </span>
             <span className="inline-flex items-center gap-2">
-              <Tag aria-hidden="true" className="h-4 w-4 text-accent" />
+              <Tag aria-hidden="true" className="h-4 w-4" />
               {event.category}
             </span>
           </div>
@@ -189,19 +187,19 @@ export function EventDetails({
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
           aria-labelledby="event-description-heading"
-          className="border-b border-accent/15 pb-12"
+          className="border-b border-hairline pb-12"
         >
-          <h2 id="event-description-heading" className="mb-5 text-3xl font-bold">
+          <h2 id="event-description-heading" className="mb-5 font-display text-[34px] font-normal tracking-[-0.68px]">
             {dict.events.details}
           </h2>
-          <p className="whitespace-pre-line text-base leading-8 text-muted-foreground sm:text-lg">
+          <p className="whitespace-pre-line text-base leading-8 text-ink-body sm:text-lg">
             {event.description}
           </p>
         </motion.section>
 
         {event.gallery && event.gallery.length > 0 && (
           <section aria-labelledby="event-gallery-heading" className="py-12">
-            <h2 id="event-gallery-heading" className="mb-6 text-2xl font-bold">
+            <h2 id="event-gallery-heading" className="mb-6 font-display text-2xl font-normal tracking-[-0.48px]">
               {dict.events.gallery}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -212,7 +210,7 @@ export function EventDetails({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
-                  className="relative aspect-video overflow-hidden rounded-xl border bg-secondary"
+                  className="relative aspect-video overflow-hidden rounded-lg border border-hairline bg-oat"
                 >
                   <Image
                     src={image}

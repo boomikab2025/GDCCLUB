@@ -3,10 +3,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowRight, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BRAND } from "@/lib/brand";
 import { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { EventParticles } from "@/components/events/EventParticles";
 
 export function Hero() {
   const params = useParams();
@@ -15,68 +16,49 @@ export function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background z-10" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-accent/10 via-background to-background" />
-
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="relative overflow-hidden bg-surface-dark pb-28 pt-[166px] text-ink-inverse">
+      <EventParticles />
+      <div className="page-shell relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
         >
-          <span className="inline-flex items-center gap-2.5 px-4 py-1.5 mb-6 text-[11px] font-semibold tracking-[0.22em] uppercase border border-accent/50 bg-black text-accent shadow-[inset_0_1px_0_rgba(147,197,253,0.2),0_0_20px_rgba(59,130,246,0.22)]">
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent shrink-0" aria-hidden />
-            {dict.hero.badge}
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent shrink-0" aria-hidden />
-          </span>
+          <span className="eyebrow eyebrow-dark">{dict.hero.badge}</span>
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 1.8,
-            delay: shouldReduceMotion ? 0 : 0.35,
-            ease: [0.2, 0.8, 0.2, 1],
-          }}
-          className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold tracking-wide mb-6"
+          transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.08 }}
+          className="mt-6 max-w-4xl font-display text-[40px] font-normal leading-[1.04] tracking-[-1.2px] sm:text-[56px] sm:tracking-[-1.7px] lg:text-[72px] lg:leading-[74.88px] lg:tracking-[-2.16px]"
         >
-          <span className="text-gradient">{dict.hero.tagline}</span>
+          <span className="block text-ink-inverse">{dict.hero.tagline}</span>
+          <span className="mt-2 block font-light text-ink-display-soft">
+            {BRAND.tagline}
+          </span>
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.9,
-            delay: shouldReduceMotion ? 0 : 2.25,
-            ease: [0.2, 0.8, 0.2, 1],
-          }}
-          className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+          transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.16 }}
+          className="mt-8 max-w-xl text-[22px] font-light leading-[33px] tracking-[-0.22px] text-ink-inverse-muted"
         >
           {dict.hero.subtitle}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.8,
-            delay: shouldReduceMotion ? 0 : 2.45,
-            ease: [0.2, 0.8, 0.2, 1],
-          }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.24 }}
+          className="mt-10 flex flex-col gap-3 sm:flex-row"
         >
           <Link href={`/${lang}/games/`}>
-            <Button size="lg" variant="accent" className="gap-2 text-base">
-              {dict.hero.ctaPrimary}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+            <Button size="lg">{dict.hero.ctaPrimary}</Button>
           </Link>
           <Link href={`/${lang}/community/`}>
-            <Button size="lg" variant="outline" className="gap-2 text-base">
-              <Users className="h-4 w-4" />
+            <Button size="lg" variant="outline-dark">
               {dict.hero.ctaSecondary}
             </Button>
           </Link>
