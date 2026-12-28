@@ -17,8 +17,15 @@ function safeHref(value?: string) {
   return null;
 }
 
+function safeImageSrc(value?: string) {
+  if (!value) return null;
+  // Locally extracted avatars are stored under public/ and referenced as root-relative paths.
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  return safeHref(value);
+}
+
 export function memberAvatarSrc(member: TeamMember) {
-  const direct = safeHref(member.image);
+  const direct = safeImageSrc(member.image);
   if (direct) return direct;
   const github = safeHref(member.github);
   if (!github) return null;

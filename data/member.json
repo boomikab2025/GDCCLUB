@@ -1,251 +1,680 @@
 [
   {
     "id": "1",
-    "name": "Placeholder Coordinator 1",
-    "tagname": "coordinator_1",
-    "role": "Club Coordinator",
-    "category": "coordinator"
+    "name": "Devika S R",
+    "role": "FFCS Member",
+    "category": "member",
+    "about": "I have no idea what I'm doing, but I'm doing it with confidence.",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/devika__s_r?hvrq=MTE0N2YzM29kOXBreg=="
+      }
+    ]
   },
   {
     "id": "2",
-    "name": "Placeholder Coordinator 2",
-    "tagname": "coordinator_2",
-    "role": "Club Coordinator",
-    "category": "coordinator"
+    "name": "ROHITH RAJ R",
+    "role": "Game Developer",
+    "category": "member",
+    "tagname": "txc_agent",
+    "about": "A passionate computer science student interested in game development, programming, and interactive experiences. I enjoy exploring creative ideas through code and learning how technology and design come together to create engaging games",
+    "github": "https://github.com/rrr97971",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/e.rr_r.404?jplx=c2FybmQ1N210dzJi"
+      }
+    ]
   },
   {
     "id": "3",
-    "name": "Placeholder Lead 1",
-    "tagname": "lead_1",
-    "role": "Programming Lead",
-    "category": "team-lead"
+    "name": "S R P JAY ADITHYA",
+    "role": "Member",
+    "category": "member",
+    "tagname": "NotFound:(",
+    "about": "I'm a curious tech enthusiast who loves gaming, coding, and exploring creative ideas.",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/jayy_adithya/"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/s-r-p-jay-adithya-0844bb418"
+      }
+    ]
   },
   {
     "id": "4",
-    "name": "Placeholder Lead 2",
-    "tagname": "lead_2",
-    "role": "Art Lead",
-    "category": "team-lead"
+    "name": "R Jessica",
+    "role": "Design lead",
+    "category": "team-lead",
+    "tagname": "NotJess",
+    "about": "Hi, im jessica, im the design lead of this club. So i make posters nd pretty much, im very much into art nd creativity nd i hate ai, i also like to learn alot of other things (extra curricular :)) \nAnd im into photography.. i take a lot of photos in general",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_jae_ss_?knvt=bmVmeWIwcTJ4b3g3&utm_source=qr"
+      }
+    ]
   },
   {
     "id": "5",
-    "name": "Placeholder Lead 3",
-    "tagname": "lead_3",
-    "role": "Design Lead",
-    "category": "team-lead"
+    "name": "Pranesh S D",
+    "role": "Player",
+    "category": "member",
+    "tagname": "BaldThief",
+    "about": "I'm a guy who loves to play video games especially Minecraft (technoblade never dies)",
+    "links": [
+      {
+        "label": "Discord",
+        "href": "https://discord.com/users/1057616860125855775"
+      }
+    ]
   },
   {
     "id": "6",
-    "name": "Placeholder Lead 4",
-    "tagname": "lead_4",
-    "role": "Audio Lead",
-    "category": "team-lead"
+    "name": "Karan Rajesh Manvar",
+    "role": "Game Designer",
+    "category": "member",
+    "tagname": "Mr EMF",
+    "about": "An aspiring Indie game designer and producer...(Developed and published DUMB PIRATES)",
+    "links": [
+      {
+        "label": "itch.io",
+        "href": "https://steverobzz.itch.io/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com/@mr_emf?si=lNuZ9gpI7xArXmsP"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/mister.emf?cnvx=MWhqZWllbnM0a3F3cw=="
+      }
+    ],
+    "image": "/images/members/6.jpg"
   },
   {
     "id": "7",
-    "name": "Placeholder Lead 5",
-    "tagname": "lead_5",
-    "role": "Production Lead",
-    "category": "team-lead"
+    "name": "Ayush Adhikari",
+    "role": "Co-ordinator",
+    "category": "coordinator",
+    "tagname": "FOX",
+    "about": "Passionate about game development, creative problem-solving, and building immersive gaming experiences.",
+    "github": "https://github.com/Ayush-Adhikari01",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/ayush-adhikari-401653381?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      }
+    ],
+    "image": "/images/members/7.jpg"
   },
   {
     "id": "8",
-    "name": "Placeholder Member 01",
-    "tagname": "member_01",
-    "role": "Game Developer",
-    "category": "member",
-    "github": "https://github.com/JCKawin"
+    "name": "Keshav Agarwal",
+    "role": "Cordinator",
+    "category": "coordinator",
+    "tagname": "The Guy",
+    "about": "Game dev is just controlled chaos, and I'm here for it.",
+    "github": "https://github.com/workkeshavcollege-maker",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/keshav-agarwal-0bb0203b5?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      }
+    ],
+    "image": "/images/members/8.jpg"
   },
   {
     "id": "9",
-    "name": "Placeholder Member 02",
-    "tagname": "member_02",
-    "role": "2D Artist",
+    "name": "Pratham Agarwal",
+    "role": "Web Developer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Panther",
+    "about": "I am a Full stack AI developer and I have been shipping projects and solving real world solutions that my fellow people encounter",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/pratham-agarwal-48584a36b"
+      }
+    ],
+    "image": "/images/members/9.jpg"
   },
   {
     "id": "10",
-    "name": "Placeholder Member 03",
-    "tagname": "member_03",
-    "role": "3D Artist",
+    "name": "Badri Narayan Sahu",
+    "role": "Aspiring Game Developer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "L-DrakairO",
+    "about": "Grew up loving fictional worlds, now trying to build some of my own.",
+    "github": "https://github.com/BN-sahu",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/badri_b127/"
+      }
+    ]
   },
   {
     "id": "11",
-    "name": "Placeholder Member 04",
-    "tagname": "member_04",
-    "role": "Writer",
+    "name": "Sujay Krishna R",
+    "role": "Game programmer, 2D Artist, Game Designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Xzagon",
+    "about": "I'm Sujay! I love writing, painting and making games.",
+    "links": [
+      {
+        "label": "itch.io",
+        "href": "https://xzagon.itch.io/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/technikhilly"
+      }
+    ]
   },
   {
     "id": "12",
-    "name": "Placeholder Member 05",
-    "tagname": "member_05",
-    "role": "Composer",
+    "name": "Srivignesh.S",
+    "role": "Event management member",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Vikki",
+    "about": "Currently grinding XP irl :)",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_vikki_1302?lqvp=MWtub3k1bW80YnY3Mg=="
+      }
+    ]
   },
   {
     "id": "13",
-    "name": "Placeholder Member 06",
-    "tagname": "member_06",
-    "role": "QA",
+    "name": "B.VAIISHVIK",
+    "role": "Competitive Gamer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "vaiishvik",
+    "about": "A passionate student who loves learning, exploring technology, and enjoying life's moments.",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/vaiishvik"
+      }
+    ]
   },
   {
     "id": "14",
-    "name": "Placeholder Member 07",
-    "tagname": "member_07",
-    "role": "Game Developer",
+    "name": "JCKawin",
+    "role": "Game designer",
     "category": "member",
+    "tagname": "jckawin",
+    "about": "Pain is inevitable suffering is optional",
     "github": "https://github.com/JCKawin"
   },
   {
     "id": "15",
-    "name": "Placeholder Member 08",
-    "tagname": "member_08",
-    "role": "2D Artist",
+    "name": "Devadharshan",
+    "role": "Junior Game Designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "denlix",
+    "about": "chill guy",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_devadharshan7_/"
+      }
+    ]
   },
   {
     "id": "16",
-    "name": "Placeholder Member 09",
-    "tagname": "member_09",
-    "role": "3D Artist",
+    "name": "S GAUTHAM VISHWANATH",
+    "role": "ffcs member",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Gtm",
+    "about": "Second-year CS student, just here to try new stuff",
+    "links": [
+      {
+        "label": "Discord",
+        "href": "https://discord.com/users/1484030510572507297"
+      }
+    ]
   },
   {
     "id": "17",
-    "name": "Placeholder Member 10",
-    "tagname": "member_10",
-    "role": "Writer",
+    "name": "A S KISHOR",
+    "role": "Technical Generalist (Gameplay Programmer and Technical Artist)",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Cid",
+    "about": "Mostly into anime action RPGs, multiplayer games, and Hatsune Miku.",
+    "links": [
+      {
+        "label": "Discord",
+        "href": "https://discord.com/users/1114574690841796658"
+      }
+    ]
   },
   {
     "id": "18",
-    "name": "Placeholder Member 11",
-    "tagname": "member_11",
-    "role": "Composer",
+    "name": "Soumil Sen",
+    "role": "Tools and system programmer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "github": "https://github.com/Cyrus-SS"
   },
   {
     "id": "19",
-    "name": "Placeholder Member 12",
-    "tagname": "member_12",
-    "role": "QA",
+    "name": "Darwin Binoy",
+    "role": "Coder",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "midnyghtsky",
+    "about": "Passionate about creating and playing games",
+    "github": "https://github.com/midnyghtsky"
   },
   {
     "id": "20",
-    "name": "Placeholder Member 13",
-    "tagname": "member_13",
-    "role": "Game Developer",
+    "name": "Om Prashant Dhake",
+    "role": "Developer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_omdhake"
+      }
+    ]
   },
   {
     "id": "21",
-    "name": "Placeholder Member 14",
-    "tagname": "member_14",
-    "role": "2D Artist",
+    "name": "Madalam Sai Jeevan",
+    "role": "QA Tester or level designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "SAI",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/madalam-sai-jeevan-0957a6429/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/jeevansravan2007/"
+      }
+    ],
+    "image": "/images/members/21.jpg"
   },
   {
     "id": "22",
-    "name": "Placeholder Member 15",
-    "tagname": "member_15",
-    "role": "3D Artist",
-    "category": "member",
-    "github": "https://github.com/JCKawin"
+    "name": "Protyush Bhowmik",
+    "role": "Marketing lead",
+    "category": "team-lead",
+    "tagname": "Protyush",
+    "about": "Learning, creating, and turning ideas into reality.",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/____protyush____?evlk=Mmdwaml1YXUxd2t1"
+      }
+    ]
   },
   {
     "id": "23",
-    "name": "Placeholder Member 16",
-    "tagname": "member_16",
-    "role": "Writer",
+    "name": "Atish Raya",
+    "role": "Game Designer and Member",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "about": "If I cannot succeed then I try again",
+    "github": "https://github.com/atishraya"
   },
   {
     "id": "24",
-    "name": "Placeholder Member 17",
-    "tagname": "member_17",
-    "role": "Composer",
+    "name": "Nataraj N",
+    "role": "Game Designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "caveman",
+    "about": "I make cool physics based games",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/nataraj-n-026101265"
+      }
+    ],
+    "image": "/images/members/24.jpg"
   },
   {
     "id": "25",
-    "name": "Placeholder Member 18",
-    "tagname": "member_18",
-    "role": "QA",
+    "name": "T.Aswath",
+    "role": "Member and management",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Peter parker",
+    "about": "Good learner and enthusiat",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/aswath_sai?evlk=MWppeHFqOWxiYWZ1aA=="
+      }
+    ]
   },
   {
     "id": "26",
-    "name": "Placeholder Member 19",
-    "tagname": "member_19",
-    "role": "Game Developer",
+    "name": "Shreya Kannan",
+    "role": "member - general volunteer - here to learn about developing",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "about": "love games, fascinated by the art of creating games, here to learn more about it",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/shreya.kxnnan/"
+      }
+    ]
   },
   {
     "id": "27",
-    "name": "Placeholder Member 20",
-    "tagname": "member_20",
-    "role": "2D Artist",
+    "name": "RUTVICK R MISHRA",
+    "role": "Game designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "ghost_007",
+    "about": "Too orginal to be a copy",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/ritvick-r-mishra-578850375?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+      }
+    ]
   },
   {
     "id": "28",
-    "name": "Placeholder Member 21",
-    "tagname": "member_21",
-    "role": "3D Artist",
+    "name": "Sujay",
+    "role": "Game Designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Eirik",
+    "about": "A Dragonborn at heart, a gamer by passion, a game designer by ambition, and forever chasing the next great adventure, both playing and creating worlds of my own.",
+    "links": [
+      {
+        "label": "Discord",
+        "href": "https://discord.com/users/863048014901280768"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/eiriklegend/"
+      }
+    ]
   },
   {
     "id": "29",
-    "name": "Placeholder Member 22",
-    "tagname": "member_22",
-    "role": "Writer",
+    "name": "V.S.Rithik Sandron",
+    "role": "game designer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "iFREAK-_-",
+    "about": "just a gaming lover",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/rithik_20.07_?avpt=MXJ5cHY4bDNyemZjNA=="
+      }
+    ]
   },
   {
     "id": "30",
-    "name": "Placeholder Member 23",
-    "tagname": "member_23",
-    "role": "Composer",
+    "name": "Anandakkannan.S",
+    "role": "Technical Associate",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "Frost",
+    "about": "I am a second year CSE cybersecurity student who is also interested in game development and actively working on games and learning gamedev.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/anandakkannan-s-0040a9398?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      }
+    ]
   },
   {
     "id": "31",
-    "name": "Placeholder Member 24",
-    "tagname": "member_24",
-    "role": "QA",
+    "name": "Rithick Anbu Rajangam",
+    "role": "3d artist",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/rithickanbu?fqnt=ZGN3N3VydDd6Y2k0"
+      }
+    ]
   },
   {
     "id": "32",
-    "name": "Placeholder Member 25",
-    "tagname": "member_25",
+    "name": "Shouradeep Nag",
     "role": "Game Developer",
     "category": "member",
-    "github": "https://github.com/JCKawin"
+    "tagname": "CrazyCoder",
+    "about": "Passionate about creating new games and even more crazy when playing new games.Love coding especially competitive and contributing to open source.",
+    "github": "https://github.com/Gracy769",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/midnight.rider000?bqrl=OGV5bzBvOTQwZ2R6"
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "name": "Atharva Potdar",
+    "role": "3D Artist",
+    "category": "member",
+    "tagname": "Nex",
+    "about": "Chill dude who has made a game or two.",
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://shorturl.at/EhUUU"
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "name": "Prajwal Aditya Vasist",
+    "role": "ai engineer",
+    "category": "member",
+    "tagname": "Prajwal",
+    "about": "Chill, friendly, enthusiastic",
+    "github": "https://github.com/Shdow-Prajwal"
+  },
+  {
+    "id": "35",
+    "name": "Hrithik Madhukanthan",
+    "role": "3D Modelling Beginner (Prop Artist) / Playtester",
+    "category": "member",
+    "tagname": "TheSavageBeast",
+    "about": "I like Indie and Horror Games :)",
+    "github": "https://github.com/TheSavageBeast1st"
+  },
+  {
+    "id": "36",
+    "name": "Suneev Kundu",
+    "role": "beginner game designer",
+    "category": "member",
+    "tagname": "Suneev",
+    "about": "A computer science student who'd rather understand one thing deeply than skim through ten",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/sxneev_497/"
+      }
+    ]
+  },
+  {
+    "id": "37",
+    "name": "Anwitha R",
+    "role": "Member",
+    "category": "member",
+    "tagname": "anw583",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/_a_n_witha/"
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "name": "B Ramachandran",
+    "role": "Game Designer (Gameplay & Level Design)",
+    "category": "member",
+    "tagname": "Ram",
+    "about": "I enjoy exploring new ideas, thinking creatively and learning how games are made. Looking forward to being part of the team!",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/____ram____17?bqrl=NmEyd24zZWwzMWRq"
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "name": "Jagannath Chandrasekar",
+    "role": "Game Designer/Engineer",
+    "category": "member",
+    "tagname": "IRONMANCJ",
+    "about": "Want to learn new things about game development.",
+    "github": "https://github.com/jagannathc2k7"
+  },
+  {
+    "id": "40",
+    "name": "Sudesh K",
+    "role": "Management team member",
+    "category": "member",
+    "about": "Creative person good at problem solving",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/sudeshk2008?jplx=MWk3NzV6Yjdqc2hoNw%3D%3D&utm_source=qr"
+      }
+    ]
+  },
+  {
+    "id": "41",
+    "name": "Divyanshi Rai",
+    "role": "Rookie Game Dev",
+    "category": "member",
+    "tagname": "Divi",
+    "about": "My caffeine addiction and anxiety goes hand in hand.....but well I work great when details are given to me.",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/divyanshiii_rai?dmpr=MWY1cTJ6ZDBpZ2ppcQ=="
+      }
+    ]
+  },
+  {
+    "id": "42",
+    "name": "Vishwa",
+    "role": "Game Developer",
+    "category": "member",
+    "tagname": "mehlance",
+    "about": "I am a motivated Electronics and Computer Engineering undergraduate at VIT Chennai with a strong interest in bridging hardware and software to create impactful, real-world solutions. My academic journey has helped me build a solid foundation in electronics, programming, and computing systems, along with hands-on exposure through projects and practical learning.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/vishwa-k-2b81873a0/"
+      }
+    ],
+    "image": "/images/members/42.jpg"
+  },
+  {
+    "id": "43",
+    "name": "Lakshay S",
+    "role": "Management role member",
+    "category": "member",
+    "about": "Not perfect,just original",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/hyy.lakshay?cnvx=MXR2cXpwaHN2ZTQxeQ%3D%3D&utm_source=qr"
+      }
+    ]
+  },
+  {
+    "id": "44",
+    "name": "Adhirai Arulmurugan",
+    "role": "3D designer (beginner, learning Blender)",
+    "category": "member",
+    "tagname": "non_existent",
+    "about": "here to go from playing games to learning how to build them",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/n0n_.ex1stent/"
+      }
+    ]
+  },
+  {
+    "id": "45",
+    "name": "Mohammed Afzal",
+    "role": "Game Tester",
+    "category": "member",
+    "tagname": "Gojo",
+    "about": "Curious mind, creative thinking, and a passion for gaming.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/mohammed-afzal-shahul-hameed-b91b78392"
+      }
+    ],
+    "image": "/images/members/45.jpg"
+  },
+  {
+    "id": "46",
+    "name": "Atharv Govind Shet Narvekar",
+    "role": "Secretary",
+    "category": "member",
+    "about": "Praise the sun!",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/atharv__3008?gwpx=MXhwM283djc1aGV5cw=="
+      }
+    ]
+  },
+  {
+    "id": "47",
+    "name": "Anirudhan Arun",
+    "role": "Software Developer",
+    "category": "member",
+    "about": "Interested in coding,game development and exploring new things.",
+    "github": "https://github.com/Anirudhan-Arun"
+  },
+  {
+    "id": "48",
+    "name": "Deepan sai",
+    "role": "Developer",
+    "category": "member",
+    "tagname": "Sai",
+    "about": "I love low level programming",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://in.linkedin.com/in/deepan-sai"
+      }
+    ],
+    "image": "/images/members/48.jpg"
+  },
+  {
+    "id": "49",
+    "name": "Aadi Vibhuti",
+    "role": "Technical Lead",
+    "category": "team-lead",
+    "tagname": "Aadi",
+    "about": "I am better at creating game systems from scratch, than working with them without practice.",
+    "github": "https://github.com/Aadi-vibhuti"
+  },
+  {
+    "id": "50",
+    "name": "Yash gupta",
+    "role": "Sketch artist",
+    "category": "member",
+    "about": "Good at sketching and design.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/yash-gupta-025440390/"
+      }
+    ],
+    "image": "/images/members/50.jpg"
   }
 ]
