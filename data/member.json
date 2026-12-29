@@ -77,7 +77,7 @@
     "id": "6",
     "name": "Karan Rajesh Manvar",
     "role": "Game Designer",
-    "category": "member",
+    "category": "team-lead",
     "tagname": "Mr EMF",
     "about": "An aspiring Indie game designer and producer...(Developed and published DUMB PIRATES)",
     "links": [
@@ -100,7 +100,7 @@
     "id": "7",
     "name": "Ayush Adhikari",
     "role": "Co-ordinator",
-    "category": "coordinator",
+    "category": "me",
     "tagname": "FOX",
     "about": "Passionate about game development, creative problem-solving, and building immersive gaming experiences.",
     "github": "https://github.com/Ayush-Adhikari01",
@@ -116,7 +116,7 @@
     "id": "8",
     "name": "Keshav Agarwal",
     "role": "Cordinator",
-    "category": "coordinator",
+    "category": "member",
     "tagname": "The Guy",
     "about": "Game dev is just controlled chaos, and I'm here for it.",
     "github": "https://github.com/workkeshavcollege-maker",
@@ -162,7 +162,7 @@
     "id": "11",
     "name": "Sujay Krishna R",
     "role": "Game programmer, 2D Artist, Game Designer",
-    "category": "member",
+    "category": "team-lead",
     "tagname": "Xzagon",
     "about": "I'm Sujay! I love writing, painting and making games.",
     "links": [
@@ -415,7 +415,7 @@
     "id": "30",
     "name": "Anandakkannan.S",
     "role": "Technical Associate",
-    "category": "member",
+    "category": "team-lead",
     "tagname": "Frost",
     "about": "I am a second year CSE cybersecurity student who is also interested in game development and actively working on games and learning gamedev.",
     "links": [
@@ -622,7 +622,7 @@
     "id": "46",
     "name": "Atharv Govind Shet Narvekar",
     "role": "Secretary",
-    "category": "member",
+    "category": "team-lead",
     "about": "Praise the sun!",
     "links": [
       {
@@ -676,5 +676,73 @@
       }
     ],
     "image": "/images/members/50.jpg"
+  },
+  {
+    "id": "51",
+    "name": "Boomika B",
+    "role": "website & social media lead ",
+    "category": "team-lead",
+    "tagname": "pixeigirl",
+    "about": "I turn pixel into art,code into experiences and ideas into interfaces",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/boomika-b-16454629b/"
+      }
+    ],
+    "image": "/images/members/51.jpg"
+  },
+  {
+    "id": "52",
+    "name": "C Lawvanya",
+    "role": "Game Developer",
+    "category": "member",
+    "about": "An enthusiastic learner passionate about technology, creativity, and building innovative gaming experiences",
+    "github": "https://github.com/lawvanya-c"
+  },
+  {
+    "id": "53",
+    "name": "RAKESH S",
+    "role": "Game Developer",
+    "category": "member",
+    "tagname": "OLDREAMER",
+    "about": "Nothing to say ",
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/rakesh.s01?dmpr=MTB4Mmg4OHZhNTI5ZA=="
+      }
+    ],
+    "image": "/images/members/53.jpg"
+  },
+  {
+    "id": "54",
+    "name": "Rahul Konchang Phukan ",
+    "role": "Game designer ",
+    "category": "member",
+    "about": "I like games and want to learn to create them",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/rahul-konchang-phukan-2399203b9/"
+      }
+    ],
+    "image": "/images/members/54.jpg"
+  },
+  {
+    "id": "55",
+    "name": "Yashwanth Bharadwaj ",
+    "role": "Game designer",
+    "category": "member",
+    "tagname": "Theguywithnowork ",
+    "about": "Passionate about gaming and building games",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/k-yashwanth-bharadwaj-b92998409/"
+      }
+    ],
+    "image": "/images/members/55.jpg"
   }
+  
 ]
