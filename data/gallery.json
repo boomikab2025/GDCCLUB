@@ -1,55 +1,164 @@
 [
-  {
-    "eventId": "game-development-workshop-2027",
-    "eventTitle": "Game Development Workshop",
-    "eventDate": "2027-01-15T10:00:00+05:30",
+    {
+    "eventId": "godot-workshop-2026",
+    "eventTitle": "Godot Workshop",
+    "eventDate": "2026-10-07T11:45:00+05:30",
     "category": "Workshop",
-    "description": "A day of planning, brainstorming, and building game ideas together.",
+    "description": "The Godot Workshop was an engaging, beginner-friendly game development session organized by the Game Development Club at VIT Chennai. The workshop introduced students to the Godot game engine and its capabilities, helping them understand how game development works using a free and open-source engine. Participants explored the installation and setup process, familiarized themselves with the Godot editor and its essential tools, and learned the fundamentals of creating a simple game. Through hands-on demonstrations and practical guidance, students got an opportunity to experiment with game development, explore the engine's features, and take their first steps towards building interactive gaming experiences. The session encouraged creativity, collaboration, and curiosity among aspiring game developers.",
     "photos": [
       {
-        "id": "workshop-planning",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "Participants planning a game development project",
-        "caption": "Planning the project"
+        "id": "godot-workshop-1",
+        "src": "/images/gallery/godotworkshop1.png",
+        "alt": "Students attending the Godot game development workshop in the computer laboratory.",
+        "caption": "Students getting started with Godot"
       },
       {
-        "id": "workshop-brainstorm",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "Participants brainstorming game concepts",
-        "caption": "Sharing ideas"
+        "id": "godot-workshop-2",
+        "src": "/images/gallery/godotworkshop2.png",
+        "alt": "Participants following the workshop demonstration on their computers.",
+        "caption": "Learning the Godot editor"
       },
       {
-        "id": "workshop-project",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "A game project created during the workshop",
-        "caption": "The project takes shape"
+        "id": "godot-workshop-3",
+        "src": "/images/gallery/godotworkshop3.png",
+        "alt": "Students working on their computers during the hands-on Godot workshop.",
+        "caption": "Hands-on game development"
+      },
+      {
+        "id": "godot-workshop-4",
+        "src": "/images/gallery/godotworkshop4.png",
+        "alt": "Workshop coordinators standing in front of the presentation screen.",
+        "caption": "Workshop introduction"
+      },
+      {
+        "id": "godot-workshop-5",
+        "src": "/images/gallery/godotworkshop5.png",
+        "alt": "Students participating in the Godot workshop in the computer laboratory.",
+        "caption": "Exploring game development"
+      },
+      {
+        "id": "godot-workshop-6",
+        "src": "/images/gallery/godotworkshop6.png",
+        "alt": "Participants learning and experimenting with game development tools.",
+        "caption": "Learning together"
+      },
+      {
+        "id": "godot-workshop-7",
+        "src": "/images/gallery/godotworkshop7.png",
+        "alt": "A wide view of students attending the interactive workshop.",
+        "caption": "A room full of aspiring developers"
+      },
+      {
+        "id": "godot-workshop-8",
+        "src": "/images/gallery/godotworkshop8.png",
+        "alt": "A live demonstration of the Godot game engine projected on the classroom screen.",
+        "caption": "Live Godot demonstration"
+      },
+      {
+        "id": "godot-workshop-9",
+        "src": "/images/gallery/godotworkshop9.png",
+        "alt": "Students attending the Godot game development session and following the demonstration.",
+        "caption": "Building the first game"
+      },
+      {
+        "id": "godot-workshop-10",
+        "src": "/images/gallery/godotworkshop10.png",
+        "alt": "Workshop instructors demonstrating the Godot game engine with the presentation displayed on the classroom screen.",
+        "caption": "Live Godot workshop demonstration"
+      },
+      {
+        "id": "godot-workshop-11",
+        "src": "/images/gallery/godotworkshop11.png",
+        "alt": "Godot workshop instructors guiding participants through the first steps of game development.",
+        "caption": "Guidance from the workshop instructors"
+      }
+    ]
+  },
+  
+  {
+    "eventId": "2025-event-002",
+    "eventTitle": "Forged in Blende",
+    "eventDate": "2025-10-31T09:00:00+05:30",
+    "category": "3D Art & Asset Creation",
+    "description": "Forged in Blender was a game-ready asset-making workshop organized by the Game Development Club. Participants explored Blender and learned the fundamentals of creating 3D assets for games. The workshop also offered an online session, making the learning experience accessible to more aspiring game artists and developers.",
+    "photos": [
+      {
+        "id": "3D Art & Asset Creation",
+        "src": "/images/gallery/forgedinblenderpic.png",
+        "alt": "A hands-on Blender workshop focused on creating game-ready 3D assets and exploring the world of 3D modelling.",
+        "caption": "Learning blender"
       }
     ]
   },
   {
-    "eventId": "pixel-art-game-jam-2026",
-    "eventTitle": "Pixel Art Game Jam",
-    "eventDate": "2026-09-20T10:00:00+05:30",
-    "category": "Game Jam",
-    "description": "A collaborative game jam focused on pixel art and playful ideas.",
+    "eventId": "2025-event-004",
+    "eventTitle": "Worlds in Progress",
+    "eventDate": "2026-02-11T08:00:00+05:30",
+    "category": "Game Design & World Building",
+    "description": "Worlds in Progress was a creative event organized by the Game Development Club in association with the Office of Student Welfare. Under the theme 'Write the game before it's played', participants explored game concepts, storytelling and world-building. The event encouraged students to develop imaginative game ideas and turn their creativity into the foundations of playable experiences.",
     "photos": [
       {
-        "id": "pixel-jam-team",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "The Pixel Art Game Jam team working together",
-        "caption": "The team at work"
+        "id": "Game Design & World Building",
+        "src": "/images/gallery/worldinprogresspic.png",
+        "alt": "A creative game-writing event where participants imagine and build the foundations of interactive worlds before they are played.",
+        "caption": "Game Design & World Building"
+      }
+    ]
+  },
+  {
+    "id": "first-club-meeting-2026",
+    "slug": "first-club-meeting-2026-2027",
+    "title": "First Club Meeting – Members 2026–2027",
+    "shortDescription": "The first gathering of Game Development Club members for the 2026–2027 term with the coordinator.",
+    "description": "The Game Development Club's first meeting for the 2026–2027 members was held on 2 September 2026 at VIT Chennai with the coordinator. Members gathered to connect and begin the new club year together.",
+    "date": "2026-09-02",
+    "venue": "VIT Chennai",
+    "category": "club-meeting",
+    "coverImage": "/images/gallery/first-club-meeting-01.png",
+    "status": "completed",
+    "featured": false,
+    "photos": [
+      {
+        "id": "first-club-meeting-01",
+        "src": "/images/gallery/first-club-meeting-01.png",
+        "alt": "Game Development Club members gathered in the outdoor amphitheatre",
+        "caption": "The 2026–2027 members' first club meeting"
       },
       {
-        "id": "pixel-jam-art",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "Pixel art created during the game jam",
-        "caption": "Making pixel art"
+        "id": "first-club-meeting-02",
+        "src": "/images/gallery/first-club-meeting-02.png",
+        "alt": "Club members seated together in the outdoor amphitheatre",
+        "caption": "Members gathering for the first meeting"
       },
       {
-        "id": "pixel-jam-showcase",
-        "src": "/images/gallery/01-planning.png",
-        "alt": "A game showcased at the Pixel Art Game Jam",
-        "caption": "Showcase moments"
+        "id": "first-club-meeting-03",
+        "src": "/images/gallery/first-club-meeting-03.png",
+        "alt": "Group photograph with the coordinators",
+        "caption": "A group moment with the coordinators"
+      },
+      {
+        "id": "first-club-meeting-04",
+        "src": "/images/gallery/first-club-meeting-04.png",
+        "alt": "Club members seated along the amphitheatre steps",
+        "caption": "Meeting and connecting with fellow members"
+      },
+      {
+        "id": "first-club-meeting-05",
+        "src": "/images/gallery/first-club-meeting-05.png",
+        "alt": "Group view of members seated outdoors",
+        "caption": "The club community, 2026–2027"
+      },
+      {
+        "id": "first-club-meeting-06",
+        "src": "/images/gallery/first-club-meeting-06.png",
+        "alt": "Members seated together beneath the trees",
+        "caption": "Members at the first club gathering"
+      },
+      {
+        "id": "first-club-meeting-07",
+        "src": "/images/gallery/first-club-meeting-07.png",
+        "alt": "Wide group photograph at the outdoor amphitheatre",
+        "caption": "A group photograph from the first meeting"
       }
     ]
   }

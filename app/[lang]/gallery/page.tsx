@@ -20,11 +20,19 @@ function sortByEventDateDescending(
   first: GalleryEvent,
   second: GalleryEvent
 ): number {
-  const firstDate = Date.parse(first.eventDate);
-  const secondDate = Date.parse(second.eventDate);
-  const normalizedFirst = Number.isFinite(firstDate) ? firstDate : -Infinity;
-  const normalizedSecond = Number.isFinite(secondDate) ? secondDate : -Infinity;
-  return normalizedSecond - normalizedFirst;
+  const getTimestamp = (event: GalleryEvent) => {
+    const date =
+      event.eventDate ||
+      ("date" in event && typeof event.date === "string"
+        ? event.date
+        : undefined);
+    const timestamp = date ? Date.parse(date) : NaN;
+    return Number.isFinite(timestamp) ? timestamp : -Infinity;
+  };
+  const firstDate = getTimestamp(first);
+  const secondDate = getTimestamp(second);
+  if (firstDate === secondDate) return 0;
+  return secondDate - firstDate;
 }
 
 export default async function GalleryRoute({

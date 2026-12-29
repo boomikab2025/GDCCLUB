@@ -14,136 +14,13 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import type { Locale } from "@/types";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { GalleryEventView, GalleryPhotoView } from "@/types/gallery";
 
 interface GallerySlide extends GalleryPhotoView {
-  eventId: string;
   eventTitle: string;
-}
-
-const galleryOrderStorageKey = "gdcvitc-gallery-order-v1";
-const galleryOrderSubscribers = new Set<() => void>();
-
-function subscribeToGalleryOrder(callback: () => void): () => void {
-  galleryOrderSubscribers.add(callback);
-  return () => galleryOrderSubscribers.delete(callback);
-}
-
-function getGalleryOrderSnapshot(): string | null {
-  try {
-    return window.sessionStorage.getItem(galleryOrderStorageKey);
-  } catch {
-    return null;
-  }
-}
-
-function getServerGalleryOrderSnapshot(): null {
-  return null;
-}
-
-function getPhotosInSavedOrder(
-  photos: GallerySlide[],
-  savedOrder: string | null
-): GallerySlide[] {
-  if (!savedOrder) return photos;
-
-  try {
-    const savedIds: unknown = JSON.parse(savedOrder);
-    if (
-      !Array.isArray(savedIds) ||
-      !savedIds.every((id) => typeof id === "string")
-    ) {
-      return photos;
-    }
-
-    const photosById = new Map(photos.map((photo) => [photo.id, photo]));
-    const orderedPhotos: GallerySlide[] = [];
-    const orderedIds = new Set<string>();
-    for (const id of savedIds) {
-      const photo = photosById.get(id);
-      if (photo && !orderedIds.has(photo.id)) {
-        orderedPhotos.push(photo);
-        orderedIds.add(photo.id);
-      }
-    }
-    orderedPhotos.push(...photos.filter((photo) => !orderedIds.has(photo.id)));
-    return orderedPhotos;
-  } catch {
-    return photos;
-  }
-}
-
-function randomizePhotos(photos: GallerySlide[]): GallerySlide[] {
-  const remaining = [...photos];
-  const shuffled: GallerySlide[] = [];
-
-  while (remaining.length > 0) {
-    const previousEventId = shuffled[shuffled.length - 1]?.eventId;
-    const eligibleIndices = remaining.reduce<number[]>(
-      (indices, photo, index) => {
-        if (photo.eventId !== previousEventId) indices.push(index);
-        return indices;
-      },
-      []
-    );
-    const choices =
-      eligibleIndices.length > 0
-        ? eligibleIndices
-        : remaining.map((_, index) => index);
-    const selectedIndex = choices[Math.floor(Math.random() * choices.length)];
-    shuffled.push(remaining.splice(selectedIndex, 1)[0]);
-  }
-
-  return shuffled;
-}
-
-function getSessionPhotoOrder(photos: GallerySlide[]): GallerySlide[] {
-  const photosById = new Map(photos.map((photo) => [photo.id, photo]));
-
-  try {
-    const savedOrder = window.sessionStorage.getItem(galleryOrderStorageKey);
-    if (savedOrder) {
-      const savedIds: unknown = JSON.parse(savedOrder);
-      if (
-        Array.isArray(savedIds) &&
-        savedIds.every((id) => typeof id === "string")
-      ) {
-        const orderedPhotos: GallerySlide[] = [];
-        const orderedIds = new Set(orderedPhotos.map((photo) => photo.id));
-        for (const id of savedIds) {
-          const photo = photosById.get(id);
-          if (photo && !orderedIds.has(photo.id)) {
-            orderedPhotos.push(photo);
-            orderedIds.add(photo.id);
-          }
-        }
-        orderedPhotos.push(
-          ...photos.filter((photo) => !orderedIds.has(photo.id))
-        );
-        if (orderedPhotos.length > 0) {
-          window.sessionStorage.setItem(
-            galleryOrderStorageKey,
-            JSON.stringify(orderedPhotos.map((photo) => photo.id))
-          );
-          return orderedPhotos;
-        }
-      }
-    }
-
-    const randomized = randomizePhotos(photos);
-    window.sessionStorage.setItem(
-      galleryOrderStorageKey,
-      JSON.stringify(randomized.map((photo) => photo.id))
-    );
-    return randomized;
-  } catch (error) {
-    console.warn("Could not preserve the gallery order for this tab.", error);
-    return randomizePhotos(photos);
-  }
 }
 
 function PhotoUnavailable({ label }: { label: string }) {
@@ -278,29 +155,19 @@ export function GalleryPage({
       events.flatMap((event) =>
         event.photos.map((photo) => ({
           ...photo,
-          eventId: event.eventId,
-          eventTitle: event.eventTitle,
+          eventTitle:
+            event.eventTitle ||
+            ("title" in event && typeof event.title === "string"
+              ? event.title
+              : ""),
         }))
       ),
     [events]
   );
-  const savedOrder = useSyncExternalStore(
-    subscribeToGalleryOrder,
-    getGalleryOrderSnapshot,
-    getServerGalleryOrderSnapshot
-  );
-  const slides = useMemo(
-    () => getPhotosInSavedOrder(sourceSlides, savedOrder),
-    [sourceSlides, savedOrder]
-  );
+  const slides = sourceSlides;
   const isLightboxOpen = activeIndex !== null;
   const activeSlide =
     activeIndex === null ? null : (slides[activeIndex] ?? null);
-
-  useEffect(() => {
-    getSessionPhotoOrder(sourceSlides);
-    galleryOrderSubscribers.forEach((subscriber) => subscriber());
-  }, [sourceSlides]);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
